@@ -20,36 +20,34 @@ jobs:
           java-version: 17
 
       - name: Show repository files
-        run: ls -R www | head -40
+        run: |
+          ls -la
+          ls -R www | head -40
+          test -f www/index.html
+
+      - name: Create Capacitor config files
+        run: |
+          cat > package.json <<'EOF'
+          {
+            "name": "blockcraft",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/android": "^6.2.0",
+              "@capacitor/cli": "^6.2.0",
+              "@capacitor/core": "^6.2.0"
+            }
+          }
+          EOF
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.blockcraft.game",
+            "appName": "BlockCraft",
+            "webDir": "www"
+          }
+          EOF
 
       - name: Download three.js
         run: |
           mkdir -p www/lib
-          curl -fsSL -o www/lib/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
-          ls -la www/lib
-
-      - name: Download fonts and sounds (optional)
-        run: |
-          if [ -f www/download.py ]; then python3 www/download.py || true; fi
-
-      - name: Install Capacitor
-        run: npm install
-
-      - name: Add Android platform
-        run: |
-          npx cap add android
-          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
-
-      - name: Copy game into Android project
-        run: npx cap sync android
-
-      - name: Build debug APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: blockcraft-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          curl -fsSL -o
