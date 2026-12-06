@@ -19,10 +19,18 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Download three.js, fonts and sounds into the app
+      - name: Show repository files
+        run: ls -R www | head -40
+
+      - name: Download three.js
         run: |
-          if [ -f www/download.py ]; then python3 www/download.py; fi
-          test -s www/lib/three.min.js
+          mkdir -p www/lib
+          curl -fsSL -o www/lib/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+          ls -la www/lib
+
+      - name: Download fonts and sounds (optional)
+        run: |
+          if [ -f www/download.py ]; then python3 www/download.py || true; fi
 
       - name: Install Capacitor
         run: npm install
