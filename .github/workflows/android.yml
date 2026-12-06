@@ -19,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      -      - name: Download three.js, fonts and sounds into the app
+      - name: Download three.js, fonts and sounds into the app
         run: |
           if [ -f www/download.py ]; then python3 www/download.py; fi
           test -s www/lib/three.min.js
